@@ -3,7 +3,7 @@ module.exports = async function handler(req, res) {
     if (!process.env.SUPABASE_URL) return res.status(500).json({ error: 'SUPABASE_URL missing in Vercel' });
     if (!process.env.SUPABASE_ANON_KEY) return res.status(500).json({ error: 'SUPABASE_ANON_KEY missing in Vercel' });
 
-    const r = await fetch(process.env.SUPABASE_URL + '/rest/v1/mazdoor?select=*&order=created_at.desc', {
+    const r = await fetch(process.env.SUPABASE_URL + '/rest/v1/mazdoor?select=*', {
       headers: {
         'apikey': process.env.SUPABASE_ANON_KEY,
         'Authorization': 'Bearer ' + process.env.SUPABASE_ANON_KEY
