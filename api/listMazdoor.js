@@ -9,19 +9,30 @@ module.exports = async function handler(req, res) {
     const data = await r.json().catch(() => ([]));
     if (!r.ok) return res.status(r.status).json({ error: data });
 
-    const list = (Array.isArray(data) ? data : []).map(function (m) {
-      return {
-        id: m.id || '',
+    const list = (Array.isArray(data) ? data : []).map(function (m, i) {
+      const rate = Number(m.daily_rate || m.daily_wage || m.wage || m.rate || 0);
+      return Object.assign({}, m, {
+        id: m.id || (i + 1),
         name: m.name || '',
         skill: m.skill || m.category || '',
+        category: m.category || m.skill || '',
         city: m.city || m.area || '',
+        area: m.area || m.city || '',
         phone: m.phone || m.mobile || '',
-        daily_rate: Number(m.daily_rate || m.daily_wage || m.wage || 0),
-        daily_wage: Number(m.daily_wage || m.daily_rate || m.wage || 0),
-        wage: Number(m.wage || m.daily_rate || m.daily_wage || 0),
-        experience: m.experience || '',
-        created_at: m.created_at || ''
-      };
+        mobile: m.mobile || m.phone || '',
+        daily_rate: rate,
+        daily_wage: rate,
+        wage: rate,
+        rate: rate,
+        price: rate,
+        experience: m.experience || '0',
+        description: m.description || '',
+        photo: m.photo || m.image || '',
+        image: m.image || m.photo || '',
+        rating: Number(m.rating || 0),
+        available: true,
+        created_at: m.created_at || new Date().toISOString()
+      });
     });
 
     return res.status(200).json(list);
